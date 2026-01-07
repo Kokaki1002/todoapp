@@ -160,14 +160,32 @@ const createDayElement = (targetDate, className) => {
         document.getElementById('title').focus();
     });
 
-    // この日が締め切りのタスクをlistから探す(未完了のみ)
-    const todosForThisDay = list.filter(item => item.deadline === dateStr && !item.done)
+    // この日が締め切りのタスクをlistから探す
+    const todosForThisDay = list.filter(item => item.deadline === dateStr)
 
     // タスクがあれば表示する
     todosForThisDay.forEach(todo => {
         const todoDiv = document.createElement('div');
         todoDiv.className = 'calendar-todo-dot';
         todoDiv.textContent = todo.title;
+
+        // 完了済みならクラスを付ける
+        if (todo.done) {
+            todoDiv.classList.add('is-done');
+        }
+
+        // カレンダー上のタスクをクリックして完了/未完了を切り替え
+        todoDiv.addEventListener('click', (e) => {
+            e.stopPropagation(); // 日付側の「日付セット」イベントが動かないように止める
+            // ↑これがないと、カレンダー上でtodoをクリックしたときにタスク入力欄の日付も入力されてしまう
+
+            todo.done = !todo.done;
+            storage.todoList = JSON.stringify(list);
+
+            refreshTable();
+            createCalendarGrid();
+        });
+
         dateElm.appendChild(todoDiv);
     });
 

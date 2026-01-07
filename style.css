@@ -100,8 +100,24 @@ article#todo-area {
     font-size: 0.9em;
     width: 100%;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow: hidden; /* はみ出た部分を描画しない */
+    text-overflow: ellipsis; /* はみ出るテキストを「...」にしてくれる */
+}
+
+.calendar-todo-dot.is-done {
+    text-decoration: line-through; /* 打ち消し線 */
+    background-color: #ccc;
+    counter-reset: #888;
+    opacity: 0.6;
+}
+
+.calendar-todo-dot {
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.calendar-todo-dot:hover {
+    transform: scale(1.03); /* ほんの少しい大きくして「押せる」感じを出す */
 }
 
 .is-today {
