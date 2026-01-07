@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>ToDoアプリ</title>
+        <link rel="stylesheet" href="./style.css">
+    </head>
+
+    <body>
+        <main style="display: flex;">
+            <!-- カレンダー部分 -->
+            <aside id="calendar-area">
+                <section id="calendar-header">
+                    <button id="prev-month">＜</button>
+                    <h3>
+                        <!-- ここに年月が表示されます -->
+                    </h3>
+                    <button id="next-month">＞</button>
+                    <button id="today-button">今日に戻る</button>
+                </section>
+                <div id="calendar-body">
+                    <!-- カレンダーの中身が入ります -->
+                </div>
+            </aside>
+
+            <!-- todoアプリ部分 -->
+            <article id="todo-area">
+                <h2>TODO</h2>
+                <hr>
+                <div id="input">
+                    <input id="title" type="text" placeholder="タスクを入力">
+                    <input id="deadline" type="date">
+                    <button id="add-button">追加</button>
+                </div>
+                <hr>
+                <div id="filter">
+                    <a href="#" id="filter-todo">ToDo</a> / 
+                    <a href="#" id="filter-done">Done</a> / 
+                    <a href="#" id="sort-deadline">締切順に並び替え</a>
+                    <label id="skip-delete-confirm-label">
+                        <input type="checkbox" id="skip-delete-confirm">削除時に確認しない
+                    </label>
+                </div>
+
+                <ul id="todo-list">
+                    <!-- ここにtodoが並びます -->
+                </ul>
+            </article>
+        </main>
+
+        <script src="./main.js"></script>
+    </body>
+
+</html>

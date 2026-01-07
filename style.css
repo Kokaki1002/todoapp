@@ -1,0 +1,151 @@
+body {
+    width: 1200px;
+    justify-self: center;
+}
+
+aside#calendar-area {
+width: 600px;
+margin-right: 20px;
+}
+
+article#todo-area {
+    flex: 1;
+}
+
+/* カレンダー関係 */
+
+#calendar-header {
+    display: flex;
+    /* justify-content: space-around; 左右にバランスよく配置 */
+    justify-content: center;
+    align-items: center;
+    gap: 15px; /* 要素同士の隙間 */
+    /* padding: 10px; */
+}
+
+#calendar-header button {
+    cursor: pointer;
+    padding: 5px 10px;
+    background-color: transparent;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#calendar-header button:hover {
+    background-color: #f0f0f0;
+}
+
+#today-button {
+    margin-left: 30px;
+    font-size: 0.8em;
+}
+
+#calendar-body {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr)); /* 7列に均等に分ける */
+    width: 600px;
+    text-align: center;
+    border: 1px solid #ccc;
+}
+
+.calendar-weekday, .calendar-day {
+    padding: 10px;
+    border: 0.5px solid #eee;
+    min-height: 40px;
+}
+
+.calendar-weekday {
+    background-color: #f4f4f4;
+    font-weight: bold;
+}
+
+.calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 5px;
+    min-height: 80px;
+    overflow-y: auto; /* タスクが増えたらスクロール */
+
+    background-color: transparent;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.calendar-day:hover {
+    background-color: #f0f8ff;
+}
+
+.calendar-day:nth-child(7n+1) .date-number {
+    color: #e44;
+}
+
+.calendar-day:nth-child(7n) .date-number {
+    color: #44e;
+}
+
+.other-month {
+    background-color: #fcfcfc;
+    color: #bbb;
+}
+
+.other-month .calendar-todo-dot {
+    background-color: #999;
+    opacity: 0.6;
+}
+
+.calendar-todo-dot {
+    font-size: 0.9em;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.is-today {
+    background-color: #f0fff0 !important;
+    color: rgb(44, 170, 44);
+    font-weight: bold;
+}
+
+/* todoリスト関係 */
+
+#todo-list {
+    list-style: none; /* 点を消す */
+    padding: 0;
+}
+
+.todo-card {
+    display: flex;
+    justify-content: space-between; /* 左右に振り分ける */
+    align-items: center;           /* 上下中央揃え */
+    border: 1.5px solid #333;      /* ラフ画のような枠線 */
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;            /* 少し角を丸く */
+}
+
+.todo-title {
+    font-weight: bold;
+    flex: 2; /* タイトル部分を広めにとる */
+}
+
+.todo-deadline {
+    flex: 1;
+    color: #666;
+    font-size: 0.9em;
+}
+
+.todo-actions button {
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+/* フィルター関係 */
+#skip-delete-confirm-label {
+    margin-left: 20px;
+    font-size: 0.8em;
+    cursor: pointer;
+}
